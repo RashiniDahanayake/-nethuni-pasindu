@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest Link Maker</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Marcellus&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool for the bride, calm and quick
+   IDEA a place-card writing desk: fill in one guest, get their personal link
+   PICTURE the live place card showing exactly what that guest will read
+   COLOUR ivory ground, sage controls, gold accents, deep sage ink
+   TYPE Playfair Display + Lora + Marcellus labels
+   LAYOUT form and live card side by side on laptops, stacked on phones; guest list below */
+:root{color-scheme:light;--bg:#f6f2e7;--card:#fffdf7;--ink:#2f3a29;--muted:#5d6852;--sage:#7f9068;--mist:#e3e9da;--gold:#9c7b43;--line:#d9cfb8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lora,Georgia,serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px max(4vw,16px) 48px}
+h1{font:500 clamp(28px,4vw,38px)/1.1 "Playfair Display",serif;margin:0}
+.sub{color:var(--muted);margin:6px 0 22px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+label,.lab{display:block;font:400 12px Marcellus,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:14px 0 6px}
+label:first-child{margin-top:0}
+input[type=text],input[type=url]{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:16px Lora,serif;background:#fff;color:var(--ink)}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.hint{font-size:14px;color:var(--muted);margin:5px 0 0}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media(max-width:420px){.seg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seg button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;font:500 15px Lora,serif;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:#fff}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:end}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.step button{width:44px;height:44px;border:0;background:var(--mist);font:600 20px Lora,serif;color:var(--ink);cursor:pointer}
+.step output{min-width:44px;text-align:center;font:600 18px Lora,serif;font-variant-numeric:tabular-nums}
+.card{background:#fbf7ea;border:1px solid #c9ad74;outline:1px solid #c9ad74;outline-offset:-9px;border-radius:6px;padding:26px 22px;text-align:center}
+.card .k{font:400 12px Marcellus,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.card .dear{font:italic 400 24px/1.3 "Playfair Display",serif;color:var(--gold);margin:12px 0 8px;overflow-wrap:anywhere}
+.card .names{font:500 26px/1.15 "Playfair Display",serif;margin:8px 0}
+.card p{margin:0}
+.card .seat{margin-top:12px;font-weight:600;color:var(--gold)}
+.card .tb{margin-top:4px;font-size:15px;color:var(--muted)}
+.link{display:flex;gap:8px;margin-top:16px}
+.link input{font-size:14px;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--sage);background:var(--sage);color:#fff;font:600 15px Lora,serif;text-decoration:none;cursor:pointer}
+.b.o{background:#fff;color:var(--ink)}
+.b.s{min-height:36px;padding:0 12px;font-size:14px}
+.note{min-height:22px;font-size:14px;color:var(--sage);margin-top:8px}
+.list{margin-top:26px}
+.lh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.lh h2{font:500 24px "Playfair Display",serif;margin:0}
+.tot{color:var(--muted)}.tot b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #ece4d1;vertical-align:middle}
+th{font:400 12px Marcellus,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td .acts{display:flex;gap:6px;flex-wrap:wrap}
+.empty{padding:22px;color:var(--muted);text-align:center}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid #ece4d1}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font:400 12px Marcellus,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}.stack td.n{text-align:right}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Guest link maker</h1>
+  <p class="sub">Write who the invitation is for, choose how they're invited and how many seats, then send them their own link.</p>
+
+  <div class="grid">
+    <form class="panel" id="f" autocomplete="off">
+      <label for="to">Names on the invitation</label>
+      <input type="text" id="to" maxlength="70" placeholder="e.g. Mr &amp; Mrs Perera, or Kasun &amp; Dilini">
+      <p class="hint">Write the names exactly as you'd like them to read: "Dear …".</p>
+
+      <span class="lab" id="catl">Invite as</span>
+      <div class="seg" role="group" aria-labelledby="catl" id="cat">
+        <button type="button" data-v="family">Family</button>
+        <button type="button" data-v="couple" aria-pressed="true">Couple</button>
+        <button type="button" data-v="friends">Friends</button>
+        <button type="button" data-v="one">One person</button>
+      </div>
+
+      <div class="row" style="margin-top:14px">
+        <div><span class="lab" id="seatl" style="margin-top:0">Seats</span>
+          <div class="step" role="group" aria-labelledby="seatl"><button type="button" id="minus" aria-label="One less seat">−</button><output id="seats" aria-live="polite">2</output><button type="button" id="plus" aria-label="One more seat">+</button></div></div>
+        <div><label for="table" style="margin-top:0">Table (optional)</label><input type="text" id="table" maxlength="8" placeholder="e.g. 12"></div>
+      </div>
+
+      <label for="base">Your invitation's address</label>
+      <input type="url" id="base" value="https://nethuni-pasindu.vercel.app/">
+      <p class="hint">Change this only if your site lives at a different address.</p>
+    </form>
+
+    <div>
+      <div class="card" aria-live="polite">
+        <p class="k">What they'll see</p>
+        <p class="dear" id="pDear">Dear Kasun &amp; Dilini,</p>
+        <p>Loving daughter of Mr &amp; Mrs De Silva<br><i style="color:var(--gold)">together with</i><br>loving son of Mr &amp; Mrs Wijesooriya</p>
+        <p class="names">Nethuni <i style="color:var(--gold);font-weight:400">&amp;</i> Pasindu</p>
+        <p id="pReq">request the honour of you both at our big day</p>
+        <p class="seat" id="pSeat">We have reserved 2 seats in your honour.</p>
+        <p class="tb" id="pTb" hidden></p>
+      </div>
+      <div class="link"><input type="text" id="out" readonly aria-label="Personal link"></div>
+      <div class="btns">
+        <button class="b" type="button" id="copy">Copy link</button>
+        <a class="b o" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <a class="b o" id="open" href="#" target="_blank" rel="noopener">Preview</a>
+        <button class="b o" type="button" id="add">Add to guest list</button>
+      </div>
+      <p class="note" id="note" role="status"></p>
+    </div>
+  </div>
+
+  <section class="list">
+    <div class="lh"><h2>Guest list</h2><span class="tot"><b id="tInv">0</b> invitations · <b id="tSeat">0</b> seats</span></div>
+    <div class="tw"><table class="stack"><thead><tr><th>Names</th><th>Invited as</th><th class="n">Seats</th><th class="n">Table</th><th>Link</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="btns"><button class="b o s" type="button" id="copyAll">Copy all links</button><button class="b o s" type="button" id="clear">Clear list</button></div>
+    <p class="hint">The list is saved in this browser only, so other people can't see it.</p>
+  </section>
+</div>
+
+<script>
+{
+  const $=s=>document.querySelector(s);
+  const REQ={family:'request the honour of you and your family at our big day',couple:'request the honour of you both at our big day',friends:'request the honour of your company, dear friends, at our big day',one:'request the honour of your presence at our big day'};
+  const LBL={family:'Family',couple:'Couple',friends:'Friends',one:'One person'};
+  let cat='couple',seats=2,list=[];
+  try{list=JSON.parse(localStorage.getItem('np-guests')||'[]')}catch(e){list=[]}
+  try{const b=localStorage.getItem('np-base');if(b)$('#base').value=b}catch(e){}
+  if(/^https?:$/.test(location.protocol)&&!/claude|localhost/.test(location.host))$('#base').value=location.origin+location.pathname.replace(/guests\.html$/,'');
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const linkFor=g=>{let b=$('#base').value.trim()||'https://nethuni-pasindu.vercel.app/';if(!/\/$/.test(b))b+='/';
+    const q=new URLSearchParams();if(g.to)q.set('to',g.to);q.set('for',g.cat);q.set('seats',g.seats);if(g.table)q.set('table',g.table);return b+'?'+q.toString()};
+  const msgFor=(g,l)=>`${g.to?'Dear '+g.to+',':'Hello,'}\n\nWith love, we'd be so happy to have you with us on our big day, 21 January 2027.\nPlease open your invitation here:\n${l}\n\nNethuni & Pasindu`;
+  const cur=()=>({to:$('#to').value.replace(/\s+/g,' ').trim(),cat,seats,table:$('#table').value.trim()});
+  const render=()=>{
+    const g=cur(),l=linkFor(g);
+    $('#pDear').textContent=g.to?`Dear ${g.to},`:'Dear family & friends,';
+    $('#pReq').textContent=REQ[g.cat];
+    $('#pSeat').textContent=`We have reserved ${g.seats} ${g.seats===1?'seat':'seats'} in your honour.`;
+    const tb=$('#pTb');tb.hidden=!g.table;tb.textContent='Your table: '+g.table;
+    $('#out').value=l;$('#open').href=l;$('#wa').href='https://wa.me/?text='+encodeURIComponent(msgFor(g,l));
+    document.querySelectorAll('#cat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cat));
+    $('#seats').textContent=seats;
+  };
+  const save=()=>{try{localStorage.setItem('np-guests',JSON.stringify(list))}catch(e){}};
+  const note=t=>{$('#note').textContent=t;clearTimeout(note.t);note.t=setTimeout(()=>$('#note').textContent='',2600)};
+  const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);note(ok)}catch(e){$('#out').select();note('Select the link above and copy it')}};
+  const drawList=()=>{
+    $('#rows').innerHTML=list.length?list.map((g,i)=>{const l=linkFor(g);return `<tr><td data-l="Names">${esc(g.to||'(no name)')}</td><td data-l="Invited as">${LBL[g.cat]}</td><td class="n" data-l="Seats">${g.seats}</td><td class="n" data-l="Table">${esc(g.table||'–')}</td><td data-l="Link"><span class="acts"><button class="b o s" type="button" data-c="${i}">Copy</button><a class="b o s" href="https://wa.me/?text=${encodeURIComponent(msgFor(g,l))}" target="_blank" rel="noopener">WhatsApp</a><button class="b o s" type="button" data-x="${i}" aria-label="Remove ${esc(g.to)}">Remove</button></span></td></tr>`}).join(''):'<tr><td colspan="5" class="empty">No guests yet. Fill in the form and choose "Add to guest list".</td></tr>';
+    $('#tInv').textContent=list.length;$('#tSeat').textContent=list.reduce((a,g)=>a+g.seats,0);
+  };
+  $('#cat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.v;
+    if(cat==='one')seats=1;else if(cat==='couple'&&seats<2)seats=2;render()});
+  $('#minus').addEventListener('click',()=>{seats=Math.max(1,seats-1);render()});
+  $('#plus').addEventListener('click',()=>{seats=Math.min(20,seats+1);render()});
+  ['#to','#table'].forEach(s=>$(s).addEventListener('input',render));
+  $('#base').addEventListener('input',()=>{try{localStorage.setItem('np-base',$('#base').value)}catch(e){}render();drawList()});
+  $('#f').addEventListener('submit',e=>e.preventDefault());
+  $('#copy').addEventListener('click',()=>copy($('#out').value,'Link copied'));
+  $('#add').addEventListener('click',()=>{const g=cur();if(!g.to){note('Add the names first');$('#to').focus();return}
+    list.push(g);save();drawList();note(`${g.to} added`);$('#to').value='';$('#table').value='';render();$('#to').focus()});
+  $('#rows').addEventListener('click',e=>{const c=e.target.closest('[data-c]'),x=e.target.closest('[data-x]');
+    if(c)copy(linkFor(list[+c.dataset.c]),'Link copied');
+    if(x){list.splice(+x.dataset.x,1);save();drawList()}});
+  $('#copyAll').addEventListener('click',()=>copy(list.map(g=>`${g.to} (${g.seats}): ${linkFor(g)}`).join('\n'),'All links copied'));
+  $('#clear').addEventListener('click',()=>{if(!list.length)return;if($('#clear').dataset.sure){list=[];save();drawList();$('#clear').textContent='Clear list';delete $('#clear').dataset.sure;note('List cleared')}else{$('#clear').dataset.sure=1;$('#clear').textContent='Tap again to clear'}});
+  $('#to').value='Kasun & Dilini';render();$('#to').value='';
+  render();drawList();
+}
+</script>
+</body>
+</html>

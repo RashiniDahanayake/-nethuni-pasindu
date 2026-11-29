@@ -149,8 +149,13 @@ h1,h2,h3,p{margin:0}
 .pill.o{background:#fff;color:var(--ink);border:1px solid var(--sage2)}
 .sig{font:italic 500 30px/1.2 "Playfair Display",serif;color:var(--gold)}
 /* keepsake */
-.keep{position:relative;background:var(--ivory);color:var(--brown);border-radius:6px;padding:26px 18px 18px;width:min(100%,320px);box-shadow:0 18px 40px rgba(50,62,42,.3);outline:1px solid #c9ad74;outline-offset:-9px;transform-origin:50% 100%;opacity:0;transform:perspective(900px) rotateX(75deg)}
+.keep{position:relative;background:var(--ivory);color:var(--brown);border-radius:6px;padding:20px 18px 16px;width:min(100%,320px);box-shadow:0 18px 40px rgba(50,62,42,.3);outline:1px solid #c9ad74;outline-offset:-9px;transform-origin:50% 100%;opacity:0;transform:perspective(900px) rotateX(75deg)}
 .on .keep{opacity:1;transform:none;transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .3s,opacity .6s .3s}
+.kph{width:min(58%,180px);height:min(23cqh,240px);margin:0 auto 12px;border-radius:999px 999px 8px 8px;overflow:hidden;outline:1px solid #c9ad74;outline-offset:4px;box-shadow:0 10px 20px rgba(60,72,52,.25);opacity:0;transform:translateY(14px)}
+.kph img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;transform:scale(1.12);transform-origin:50% 35%}
+.on .kph{opacity:1;transform:none;transition:opacity 1s ease .9s,transform 1.2s cubic-bezier(.2,.8,.2,1) .9s}
+.on .kph img{animation:kzoom 10s ease-out .9s forwards}
+@keyframes kzoom{to{transform:scale(1)}}
 .cdg{display:flex;justify-content:center;gap:7px;margin:12px 0 4px}
 .cdg div{width:56px;padding:8px 0 6px;border-radius:8px;background:var(--mist);border:1px solid #c9d3bd}
 .cdg strong{display:block;font:500 24px/1 "Playfair Display",serif;font-variant-numeric:tabular-nums lining-nums;color:var(--ink)}
@@ -217,7 +222,7 @@ h1,h2,h3,p{margin:0}
 .bq{position:absolute;right:-36%;bottom:-62%;width:96%;z-index:8;pointer-events:none;transform:rotate(-14deg);transition:transform 1s cubic-bezier(.6,0,.4,1),opacity .8s}
 .bq img{width:100%;display:block}
 .tag{position:absolute;left:0;right:0;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 4cqh);display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .5s,transform .7s;z-index:9}
-.tag .nm{font:italic 500 clamp(24px,3.8cqh,30px)/1.2 "Playfair Display",serif;color:var(--ink);background:rgba(251,247,234,.9);padding:6px 22px 8px;border-radius:3px;box-shadow:0 6px 14px rgba(70,58,36,.18);outline:1px solid #c9ad74;outline-offset:-5px}
+.tag .nm{max-width:88%;text-wrap:balance;font:italic 500 clamp(22px,3.6cqh,30px)/1.2 "Playfair Display",serif;color:var(--ink);background:rgba(251,247,234,.9);padding:6px 22px 8px;border-radius:3px;box-shadow:0 6px 14px rgba(70,58,36,.18);outline:1px solid #c9ad74;outline-offset:-5px}
 .tag p{font:500 15px Lora,serif;color:var(--muted)}
 .e1 .seal::before{animation:none;opacity:0}
 .e1 .seal .hl{transform:translate(-30px,60px) rotate(-38deg);opacity:0}
@@ -271,7 +276,7 @@ h1,h2,h3,p{margin:0}
       <p class="it" style="margin-top:1.4cqh"><span class="wr" id="dear" style="--d:1.6s">Dear family &amp; friends,</span></p>
       <p class="par rv" style="--d:2s">Loving daughter of Mr &amp; Mrs De Silva<em>together with</em>loving son of Mr &amp; Mrs Wijesooriya</p>
       <p class="ttl rv" style="font-size:clamp(28px,4.4cqh,34px);--d:2.4s">Nethuni <i style="color:var(--gold);font-weight:400">&amp;</i> Pasindu</p>
-      <p class="par rv" style="--d:2.7s">request the honour of your presence at our big day</p>
+      <p class="par rv" id="req" style="--d:2.7s">request the honour of your presence at our big day</p>
       <button class="go ribbon rv" style="--d:3s" data-go="2" data-t="page" type="button">Save the date</button>
     </section>
 
@@ -329,6 +334,7 @@ h1,h2,h3,p{margin:0}
       <h2 class="rsvp" id="rsvpw" aria-label="RSVP">RSVP</h2>
       <svg class="gl" aria-hidden="true"><use href="#gl"/></svg>
       <p class="par rv" style="--d:.8s">Please let us know before<br><strong>1 January 2027</strong> if you're unable to attend.</p>
+      <p class="par rv" id="seats" style="--d:.9s;font-weight:600;color:var(--gold)" hidden></p>
       <div class="who">
         <div class="row rv" style="--d:1s"><strong>071 642 4638</strong><div><a class="pill" href="tel:+94716424638">Call</a><a class="pill o" href="https://wa.me/94716424638" target="_blank" rel="noopener">WhatsApp</a></div></div>
         <div class="row rv" style="--d:1.2s"><strong>075 951 5668</strong><div><a class="pill" href="tel:+94759515668">Call</a><a class="pill o" href="https://wa.me/94759515668" target="_blank" rel="noopener">WhatsApp</a></div></div>
@@ -340,7 +346,8 @@ h1,h2,h3,p{margin:0}
     <section class="sl" aria-label="Keepsake" style="background-image:url(img/v-keep.jpg)">
       <div class="fl" style="left:-22px;bottom:-14px;width:46%"><img class="cl" src="img/calla-a.webp" alt="" style="--dl:.2s"></div><div class="fl" style="right:-22px;bottom:-14px;width:46%;transform:scaleX(-1)"><img class="cl" src="img/calla-c.webp" alt="" style="--dl:.5s"></div>
       <div class="keep">
-                <p class="it" style="font-size:20px">Our big day</p>
+        <div class="kph"><img src="img/couple.webp" alt="Nethuni and Pasindu embracing in a meadow"></div>
+        <p class="it" style="font-size:20px">Our big day</p>
         <h2 class="ttl" style="font-size:30px;margin-top:4px">Nethuni <i style="color:var(--gold);font-weight:400">&amp;</i> Pasindu</h2>
         <svg class="gl" style="margin:8px auto" aria-hidden="true"><use href="#gl"/></svg>
         <p class="small" style="font-weight:500">Thursday, 21 January 2027<br>Rock House, Piliyandala</p>
@@ -349,7 +356,7 @@ h1,h2,h3,p{margin:0}
         </div>
         <p class="small" id="cdl">until we say I do</p>
         <p class="small" id="tbl" style="margin-top:8px;font-weight:600;color:var(--ink)" hidden></p>
-        <p class="it" style="margin-top:10px;font-size:21px">We can't wait to celebrate with you</p>
+        <p class="it" style="margin-top:8px;font-size:20px">We can't wait to celebrate with you</p>
       </div>
       <button class="go ghost rv" style="--d:1.6s" data-go="0" data-t="fade" type="button">Watch again</button>
     </section>
@@ -465,13 +472,27 @@ h1,h2,h3,p{margin:0}
   tick();const cdt=setInterval(tick,1000);
 
   // personal greeting from the link, e.g. #perera-family or #perera-family-table-12
+  // personal details for each guest, from the link:
+  //   ?to=Kasun%20%26%20Dilini&for=couple&seats=2&table=12
+  //   for = family | couple | friends | one   (all parts optional)
+  // older links like #perera-family-table-12 still work
+  const REQ={family:'request the honour of you and your family at our big day',couple:'request the honour of you both at our big day',friends:'request the honour of your company, dear friends, at our big day',one:'request the honour of your presence at our big day'};
   const greet=()=>{
-    const h=decodeURIComponent(location.hash.slice(1)).replace(/[^a-zA-Z0-9-]/g,'');
-    const m=h.match(/^(.*?)(?:-table-(\d+))?$/);
-    const name=(m&&m[1]||'').split('-').filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1).toLowerCase()).join(' ');
+    const q=new URLSearchParams(location.search);
+    let name=(q.get('to')||'').replace(/\s+/g,' ').trim().slice(0,70),cat=(q.get('for')||'').toLowerCase(),seats=parseInt(q.get('seats'),10),table=(q.get('table')||'').replace(/[^0-9A-Za-z -]/g,'').slice(0,8);
+    if(!name&&location.hash.length>1){
+      const h=decodeURIComponent(location.hash.slice(1)).replace(/[^a-zA-Z0-9-]/g,''),m=h.match(/^(.*?)(?:-table-(\d+))?$/);
+      name=(m&&m[1]||'').split('-').filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1).toLowerCase()).join(' ');
+      if(m&&m[2])table=m[2];if(/family$/i.test(name))cat=cat||'family';
+    }
     $('#dear').textContent=name?`Dear ${name},`:'Dear family & friends,';
     $('#toName').textContent=name?`For ${name}`:"You're invited";
-    const t=$('#tbl');if(m&&m[2]){t.hidden=false;t.textContent='Your table: '+m[2]}else t.hidden=true;
+    $('#req').textContent=REQ[cat]||REQ.one;
+    const se=$('#seats');
+    if(seats>0&&seats<100){se.hidden=false;se.textContent=`We have reserved ${seats} ${seats===1?'seat':'seats'} in your honour.`}else se.hidden=true;
+    const t=$('#tbl'),bits=[];if(table)bits.push('Your table: '+table);if(seats>0&&seats<100)bits.push(seats+(seats===1?' seat':' seats'));
+    if(bits.length){t.hidden=false;t.textContent=bits.join('  ·  ')}else t.hidden=true;
+    if(name)document.title=`For ${name} · Nethuni & Pasindu`;
   };
   greet();addEventListener('hashchange',greet);
   const env=$('#env'),phone=$('#phone');
