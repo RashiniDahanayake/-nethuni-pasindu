@@ -248,13 +248,13 @@ h1,h2,h3,p{margin:0}
 </svg>
 
 <main class="phone sealed" id="phone">
-  <div class="deck" id="deck" aria-roledescription="slides" aria-label="Our big day invitation">
+  <div class="deck" id="deck" aria-roledescription="slides" aria-label="Our engagement day invitation">
 
     <section class="sl" aria-label="Cover" style="background-image:url(img/v-cover.jpg)">
       <div class="fl" style="right:-22px;bottom:-14px;width:46%;transform:scaleX(-1)"><img class="cl" src="img/calla-a.webp" alt="" style="--dl:.2s"></div>
       <div class="fl" style="left:-22px;bottom:-14px;width:46%"><img class="cl" src="img/calla-b.webp" alt="" style="--dl:.6s"></div>
       <p class="lab rv">N &amp; P</p>
-      <p class="it rv" style="--d:.15s">Join us for our big day</p>
+      <p class="it rv" style="--d:.15s">Join us for our engagement day</p>
       <div class="print">
         <div class="psh" data-tear></div>
         <div class="tear" data-tear><div role="img" aria-label="Nethuni and Pasindu as little children"></div></div>
@@ -276,7 +276,7 @@ h1,h2,h3,p{margin:0}
       <p class="it" style="margin-top:1.4cqh"><span class="wr" id="dear" style="--d:1.6s">Dear family &amp; friends,</span></p>
       <p class="par rv" style="--d:2s">Loving daughter of Mr &amp; Mrs De Silva<em>together with</em>loving son of Mr &amp; Mrs Wijesooriya</p>
       <p class="ttl rv" style="font-size:clamp(28px,4.4cqh,34px);--d:2.4s">Nethuni <i style="color:var(--gold);font-weight:400">&amp;</i> Pasindu</p>
-      <p class="par rv" id="req" style="--d:2.7s">request the honour of your presence at our big day</p>
+      <p class="par rv" id="req" style="--d:2.7s">request the honour of your presence at our engagement day</p>
       <button class="go ribbon rv" style="--d:3s" data-go="2" data-t="page" type="button">Save the date</button>
     </section>
 
@@ -291,7 +291,7 @@ h1,h2,h3,p{margin:0}
       <div class="calc">
         <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="cal" id="cal" role="img" aria-label="January 2027 calendar, Thursday the 21st circled with a heart"></div>
-        <a class="cbtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Nethuni+%26+Pasindu%27s+Big+Day&amp;dates=20270121T120000Z/20270121T173000Z&amp;location=Rock+House,+Piliyandala,+Sri+Lanka&amp;details=From+5.30+pm.+Please+let+us+know+before+1+January+2027+if+you+can%27t+attend." target="_blank" rel="noopener">Add to my calendar</a>
+        <a class="cbtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Nethuni+%26+Pasindu%27s+Engagement+Day&amp;dates=20270121T120000Z/20270121T173000Z&amp;location=Rock+House,+Piliyandala,+Sri+Lanka&amp;details=From+5.30+pm.+Please+let+us+know+before+1+January+2027+if+you+can%27t+attend." target="_blank" rel="noopener">Add to my calendar</a>
       </div>
       <button class="go heart rv" style="--d:2.4s" data-go="3" data-t="bloom" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C4 15 2 11 3 7.5S8 2 12 6.5C16 2 20 4 21 7.5S20 15 12 21z" fill="currentColor"/></svg>See the details</button>
     </section>
@@ -347,7 +347,7 @@ h1,h2,h3,p{margin:0}
       <div class="fl" style="left:-22px;bottom:-14px;width:46%"><img class="cl" src="img/calla-a.webp" alt="" style="--dl:.2s"></div><div class="fl" style="right:-22px;bottom:-14px;width:46%;transform:scaleX(-1)"><img class="cl" src="img/calla-c.webp" alt="" style="--dl:.5s"></div>
       <div class="keep">
         <div class="kph"><img src="img/couple.webp" alt="Nethuni and Pasindu embracing in a meadow"></div>
-        <p class="it" style="font-size:20px">Our big day</p>
+        <p class="it" style="font-size:20px">Our engagement day</p>
         <h2 class="ttl" style="font-size:30px;margin-top:4px">Nethuni <i style="color:var(--gold);font-weight:400">&amp;</i> Pasindu</h2>
         <svg class="gl" style="margin:8px auto" aria-hidden="true"><use href="#gl"/></svg>
         <p class="small" style="font-weight:500">Thursday, 21 January 2027<br>Rock House, Piliyandala</p>
@@ -369,7 +369,7 @@ h1,h2,h3,p{margin:0}
 
   <div class="env" id="env">
     <div class="head">
-      <p class="lab">Our big day</p>
+      <p class="lab">Our engagement day</p>
       <p class="ttl">Nethuni <i style="color:var(--gold);font-weight:400">&amp;</i> Pasindu</p>
       <p class="date" style="font-size:15px">21 . 01 . 2027</p>
     </div>
@@ -476,7 +476,7 @@ h1,h2,h3,p{margin:0}
   //   ?to=Kasun%20%26%20Dilini&for=couple&seats=2&table=12
   //   for = family | couple | friends | one   (all parts optional)
   // older links like #perera-family-table-12 still work
-  const REQ={family:'request the honour of you and your family at our big day',couple:'request the honour of you both at our big day',friends:'request the honour of your company, dear friends, at our big day',one:'request the honour of your presence at our big day'};
+  const REQ={family:'request the honour of you and your family at our engagement day',couple:'request the honour of you both at our engagement day',friends:'request the honour of your company, dear friends, at our engagement day',one:'request the honour of your presence at our engagement day'};
   const greet=()=>{
     const q=new URLSearchParams(location.search);
     let name=(q.get('to')||'').replace(/\s+/g,' ').trim().slice(0,70),cat=(q.get('for')||'').toLowerCase(),seats=parseInt(q.get('seats'),10),table=(q.get('table')||'').replace(/[^0-9A-Za-z -]/g,'').slice(0,8);

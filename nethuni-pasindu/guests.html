@@ -102,7 +102,7 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap}
         <p class="dear" id="pDear">Dear Kasun &amp; Dilini,</p>
         <p>Loving daughter of Mr &amp; Mrs De Silva<br><i style="color:var(--gold)">together with</i><br>loving son of Mr &amp; Mrs Wijesooriya</p>
         <p class="names">Nethuni <i style="color:var(--gold);font-weight:400">&amp;</i> Pasindu</p>
-        <p id="pReq">request the honour of you both at our big day</p>
+        <p id="pReq">request the honour of you both at our engagement day</p>
         <p class="seat" id="pSeat">We have reserved 2 seats in your honour.</p>
         <p class="tb" id="pTb" hidden></p>
       </div>
@@ -128,7 +128,7 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap}
 <script>
 {
   const $=s=>document.querySelector(s);
-  const REQ={family:'request the honour of you and your family at our big day',couple:'request the honour of you both at our big day',friends:'request the honour of your company, dear friends, at our big day',one:'request the honour of your presence at our big day'};
+  const REQ={family:'request the honour of you and your family at our engagement day',couple:'request the honour of you both at our engagement day',friends:'request the honour of your company, dear friends, at our engagement day',one:'request the honour of your presence at our engagement day'};
   const LBL={family:'Family',couple:'Couple',friends:'Friends',one:'One person'};
   let cat='couple',seats=2,list=[];
   try{list=JSON.parse(localStorage.getItem('np-guests')||'[]')}catch(e){list=[]}
@@ -137,7 +137,7 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap}
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const linkFor=g=>{let b=$('#base').value.trim()||'https://nethuni-pasindu.vercel.app/';if(!/\/$/.test(b))b+='/';
     const q=new URLSearchParams();if(g.to)q.set('to',g.to);q.set('for',g.cat);q.set('seats',g.seats);if(g.table)q.set('table',g.table);return b+'?'+q.toString()};
-  const msgFor=(g,l)=>`${g.to?'Dear '+g.to+',':'Hello,'}\n\nWith love, we'd be so happy to have you with us on our big day, 21 January 2027.\nPlease open your invitation here:\n${l}\n\nNethuni & Pasindu`;
+  const msgFor=(g,l)=>`${g.to?'Dear '+g.to+',':'Hello,'}\n\nWith love, we'd be so happy to have you with us on our engagement day, 21 January 2027.\nPlease open your invitation here:\n${l}\n\nNethuni & Pasindu`;
   const cur=()=>({to:$('#to').value.replace(/\s+/g,' ').trim(),cat,seats,table:$('#table').value.trim()});
   const render=()=>{
     const g=cur(),l=linkFor(g);
